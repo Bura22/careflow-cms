@@ -1212,6 +1212,23 @@ function navigateTo(pageId, contextualAction = null) {
     openFormCard('invoice-form-card');
   }
 
+
+
+
+   else if (contextualAction === 'new-invoice') {
+    openFormCard('invoice-form-card');
+  }
+
+  // ← ADD THIS RIGHT HERE, after the closing brace above
+  if (pageId === 'pharmacy') {
+    if (typeof window.PharmacyInventory !== 'undefined') {
+      PharmacyInventory.init();
+    }
+  }
+
+
+
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
